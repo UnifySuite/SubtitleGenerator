@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-SubtitleGenerator
+name: Build and Release SubtitleGenerator
 
 on:
   push:
@@ -54,16 +54,16 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\UnifySuite-SubtitleGenerator\UnifySuite-SubtitleGenerator.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite-SubtitleGenerator\UnifySuite-SubtitleGenerator.exe"
+          if (Test-Path "dist\SubtitleGenerator\SubtitleGenerator.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\SubtitleGenerator\SubtitleGenerator.exe"
           } else {
-            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite-SubtitleGenerator\UnifySuite-SubtitleGenerator.exe"
+            Write-Error "No se encontró el ejecutable a firmar: dist\SubtitleGenerator\SubtitleGenerator.exe"
             exit 1
           }
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\UnifySuite-SubtitleGenerator\*" -DestinationPath "UnifySuite-SubtitleGenerator.zip" -Force
+          Compress-Archive -Path "dist\SubtitleGenerator\*" -DestinationPath "SubtitleGenerator.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -85,10 +85,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-SubtitleGenerator-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-SubtitleGenerator-Setup.exe"
+          if (Test-Path "Output\SubtitleGenerator-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\SubtitleGenerator-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-SubtitleGenerator-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\SubtitleGenerator-Setup.exe"
             exit 1
           }
 
@@ -96,10 +96,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-SubtitleGenerator ${{ steps.tag_name.outputs.TAG }}
+          name: SubtitleGenerator ${{ steps.tag_name.outputs.TAG }}
           files: |
-            UnifySuite-SubtitleGenerator.zip
-            Output/UnifySuite-SubtitleGenerator-Setup.exe
+            SubtitleGenerator.zip
+            Output/SubtitleGenerator-Setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

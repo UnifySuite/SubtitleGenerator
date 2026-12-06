@@ -37,8 +37,8 @@ APP_NAME = 'Generador de Subtítulos'
 APP_ID = 'subtitle'
 GITHUB_REPO = 'UnifySuite/SubtitleGenerator'
 DEFAULT_VERSION = '1.1.5'
-FALLBACK_SETUP_ASSET = 'UnifySuite-SubtitleGenerator-Setup.exe'
-FALLBACK_ZIP_ASSET = 'UnifySuite-SubtitleGenerator.zip'
+FALLBACK_SETUP_ASSET = 'SubtitleGenerator-Setup.exe'
+FALLBACK_ZIP_ASSET = 'SubtitleGenerator.zip'
 EXCLUDED_ASSETS = ()
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
