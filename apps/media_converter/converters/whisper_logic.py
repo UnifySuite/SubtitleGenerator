@@ -18,7 +18,7 @@ def _find_ffmpeg() -> str | None:
             return p
 
     home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-    hub_ffmpeg = os.path.join(home, ".mediahub", "bin", "ffmpeg.exe")
+    hub_ffmpeg = os.path.join(home, ".unifysuite", "bin", "ffmpeg.exe")
     if os.path.isfile(hub_ffmpeg):
         return hub_ffmpeg
 
@@ -36,7 +36,7 @@ class WhisperSubtitleLogic:
     @staticmethod
     def _download_whisper_if_needed():
         home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-        whisper_dir = os.path.join(home, ".mediahub", "models", "whisper")
+        whisper_dir = os.path.join(home, ".unifysuite", "models", "whisper")
         os.makedirs(whisper_dir, exist_ok=True)
         exe_path = os.path.join(whisper_dir, "main.exe")
 
@@ -59,7 +59,7 @@ class WhisperSubtitleLogic:
     @staticmethod
     def _download_model_if_needed(model_size="base"):
         home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-        models_dir = os.path.join(home, ".mediahub", "models", "whisper")
+        models_dir = os.path.join(home, ".unifysuite", "models", "whisper")
         os.makedirs(models_dir, exist_ok=True)
 
         model_name = f"ggml-{model_size}.bin"

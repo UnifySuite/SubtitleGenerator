@@ -1,6 +1,6 @@
-﻿# 💬 MediaHub — Subtitle Generator (AI)
+﻿# 💬 UnifySuite — Subtitle Generator (AI)
 
-Generador de subtítulos con Inteligencia Artificial usando **Whisper** de OpenAI. Parte del ecosistema **Media Hub**.
+Generador de subtítulos con Inteligencia Artificial usando **Whisper** de OpenAI. Parte del ecosistema **UnifySuite**.
 
 ## Funcionalidad
 - Transcribe audio o video a archivos .srt
@@ -17,4 +17,4 @@ pip install -r requirements.txt
 python main.py
 \\\
 
-> Parte del ecosistema [Media Hub](https://github.com/Media-Hub-Site)
+> Parte del ecosistema [UnifySuite](https://github.com/UnifySuite)

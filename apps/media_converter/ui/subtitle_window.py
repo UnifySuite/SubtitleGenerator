@@ -97,7 +97,7 @@ class SubtitleWindow(QMainWindow):
         self.resize(980, 640)
         self.setMinimumSize(920, 580)
 
-        icon_path = get_asset("Media-Hub.ico")
+        icon_path = get_asset("UnifySuite.ico")
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 
@@ -275,7 +275,7 @@ class SubtitleWindow(QMainWindow):
 
     def _get_output_dir(self):
         home = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-        dest = os.path.join(home, "Downloads", "MediaHub_Subtitles")
+        dest = os.path.join(home, "Downloads", "UnifySuite_Subtitles")
         os.makedirs(dest, exist_ok=True)
         return dest
 

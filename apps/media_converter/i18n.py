@@ -1,7 +1,7 @@
 """
 apps/media_converter/i18n.py
 ────────────────────────────
-Gestor de internacionalización ligero para MediaHub-SubtitleGenerator.
+Gestor de internacionalización ligero para UnifySuite-SubtitleGenerator.
 """
 
 import os
@@ -57,7 +57,7 @@ def get_current_language() -> str:
                 return _CURRENT_LANG
 
     # 2. Environment variables
-    for env_var in ("MEDIAHUB_APP_LANG", "MEDIAHUB_LANG", "LANG"):
+    for env_var in ("UNIFYSUITE_APP_LANG", "UNIFYSUITE_LANG", "LANG"):
         val = os.environ.get(env_var, "").lower()
         if val.startswith("es"):
             _CURRENT_LANG = "es"
